@@ -4,200 +4,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Blog</title>
+<meta name="description" content="Fuel Tracker: an academic exploration of personal fuel expenditure using descriptive statistics and statistical inference.">
+<title>My Blog | Fuel Tracker</title>
 
 <style>
-:root {
-  --navy:#142b49;
-  --blue:#2864a5;
-  --light:#f3f6fa;
-  --muted:#68778b;
-  --white:#fff;
+:root{
+ --navy:#142b49;
+ --blue:#3478b9;
+ --sky:#eaf3fb;
+ --ink:#253449;
+ --muted:#69798d;
+ --bg:#f5f7fa;
+ --white:#fff;
+ --green:#27856a;
+ --line:#e3eaf1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{
-  font-family:Arial,sans-serif;
-  color:#253449;
-  background:white;
-  line-height:1.7;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--ink);
+ line-height:1.75;
+ background:white;
 }
+a{color:var(--blue)}
 header{
-  background:white;
-  border-bottom:1px solid #e6ebf1;
-  position:sticky;
-  top:0;
-  z-index:10;
+ position:sticky;top:0;z-index:20;
+ background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--line);
 }
 nav{
-  max-width:1120px;
-  margin:auto;
-  padding:17px 24px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
+ max-width:1120px;margin:auto;padding:15px 24px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:20px;
 }
-.logo{font-size:21px;font-weight:800;color:var(--navy)}
-.logo span{color:var(--blue)}
-nav a{
-  color:#46566b;
-  text-decoration:none;
-  font-size:13px;
-  margin-left:19px;
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{
+ color:#536176;text-decoration:none;font-size:13px;
+ font-weight:600;
 }
-nav a:hover{color:var(--blue)}
+.navlinks a:hover{color:var(--blue)}
 .hero{
-  background:linear-gradient(125deg,#122945,#244f7d);
-  color:white;
-  padding:95px 24px 90px;
+ background:linear-gradient(125deg,#102640 0%,#193b60 60%,#28649a 100%);
+ color:white;padding:95px 24px 85px;
 }
-.hero-inner{max-width:1050px;margin:auto}
+.hero-inner{max-width:1080px;margin:auto}
 .eyebrow{
-  color:#a9d5f7;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-size:12px;
-  font-weight:bold;
+ color:#acd6f7;text-transform:uppercase;
+ letter-spacing:2.5px;font-size:11px;font-weight:bold;
 }
 .hero h1{
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.12;
-  max-width:780px;
-  margin:22px 0;
+ font-size:clamp(39px,6vw,66px);
+ line-height:1.1;max-width:850px;margin:23px 0;
+ letter-spacing:-1.7px;
 }
-.hero p{max-width:650px;color:#d8e5f2;font-size:17px}
-.hero-buttons{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.hero p{color:#d6e4f2;max-width:690px;font-size:17px}
+.hero-meta{
+ margin-top:30px;display:flex;gap:25px;
+ flex-wrap:wrap;color:#c2d7eb;font-size:13px;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .btn{
-  display:inline-block;
-  padding:12px 22px;
-  border-radius:6px;
-  text-decoration:none;
-  font-weight:bold;
-  font-size:14px;
+ display:inline-block;text-decoration:none;
+ padding:12px 22px;border-radius:6px;
+ font-size:13px;font-weight:bold;
 }
-.primary{background:white;color:var(--navy)}
-.secondary{border:1px solid #a8c5df;color:white}
-.container{max-width:1050px;margin:auto;padding:65px 24px}
+.btn-light{background:white;color:var(--navy)}
+.btn-outline{border:1px solid #aac9e5;color:white}
+.container{max-width:1080px;margin:auto;padding:70px 25px}
+.grey{background:var(--bg)}
 .section-label{
-  color:var(--blue);
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-  text-transform:uppercase;
+ color:var(--blue);font-size:11px;
+ letter-spacing:2px;text-transform:uppercase;
+ font-weight:bold;
 }
 h2{
-  color:var(--navy);
-  font-size:32px;
-  line-height:1.25;
-  margin:10px 0 18px;
+ color:var(--navy);font-size:clamp(27px,4vw,36px);
+ line-height:1.25;margin:10px 0 18px;
+ letter-spacing:-.5px;
 }
-.intro{max-width:750px;color:var(--muted)}
+h3{color:var(--navy);font-size:18px;margin-bottom:12px}
+.intro{max-width:790px;color:var(--muted);font-size:15px}
+p{margin-bottom:12px}
+.author{
+ display:flex;align-items:center;gap:15px;margin-top:28px;
+}
+.avatar{
+ width:48px;height:48px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#e5eff8;color:var(--navy);
+ font-weight:bold;font-size:18px;
+}
+.author strong{display:block;color:var(--navy);font-size:14px}
+.author span{color:var(--muted);font-size:12px}
 .stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
-  margin-top:35px;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;margin-top:32px;
 }
 .stat{
-  background:var(--light);
-  border:1px solid #e5ebf2;
-  padding:22px;
-  border-radius:10px;
+ background:white;border:1px solid var(--line);
+ border-radius:10px;padding:22px;
 }
-.stat small{color:var(--muted);display:block}
+.stat small{color:var(--muted);font-size:12px}
 .stat strong{
-  color:var(--navy);
-  font-size:25px;
-  display:block;
-  margin-top:7px;
+ display:block;font-size:25px;color:var(--navy);
+ margin:6px 0;line-height:1.3;
 }
-.stat em{color:var(--muted);font-size:11px;font-style:normal}
-.grey{background:var(--light)}
-.two-col{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:35px;
-  align-items:center;
+.stat em{font-style:normal;color:var(--muted);font-size:11px}
+.grid2{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:22px;margin-top:30px;
 }
 .panel{
-  background:white;
-  border:1px solid #e3e9f0;
-  border-radius:10px;
-  padding:25px;
+ background:white;border:1px solid var(--line);
+ border-radius:11px;padding:25px;
 }
-.panel h3{color:var(--navy);margin-bottom:15px}
-.bar-row{margin:18px 0}
-.bar-info{display:flex;justify-content:space-between;font-size:13px}
-.bar-track{
-  background:#e8edf3;
-  height:12px;
-  border-radius:10px;
-  margin-top:7px;
-  overflow:hidden;
-}
-.bar-fill{background:var(--blue);height:100%;border-radius:10px}
-.note{
-  background:#eaf2fa;
-  border-left:4px solid var(--blue);
-  padding:17px;
-  margin-top:20px;
-  border-radius:4px;
-  font-size:14px;
-}
-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
-th,td{
-  text-align:left;
-  padding:13px 10px;
-  border-bottom:1px solid #e6ebf1;
-}
-th{color:var(--navy);background:#f1f5f9}
-td:last-child,th:last-child{text-align:right}
-.formula{
-  background:#f1f5f9;
-  padding:15px;
-  border-radius:7px;
-  color:var(--navy);
-  font-family:Georgia,serif;
-  font-size:19px;
-  margin:15px 0;
-  text-align:center;
-}
+.panel p{font-size:14px;color:var(--muted)}
 .cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-  margin-top:30px;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;margin-top:28px;
 }
 .card{
-  background:white;
-  border:1px solid #e2e9f0;
-  border-radius:9px;
-  padding:22px;
+ background:white;border:1px solid var(--line);
+ padding:23px;border-radius:10px;
 }
-.card h3{color:var(--navy);margin-bottom:10px}
-.card p{color:var(--muted);font-size:14px}
-.number{
-  color:var(--blue);
-  font-size:25px;
-  font-weight:bold;
-  margin-bottom:8px;
+.card p{color:var(--muted);font-size:13px}
+.card .big{font-size:25px;font-weight:bold;color:var(--blue)}
+table{
+ width:100%;border-collapse:collapse;
+ margin-top:20px;font-size:13px;
 }
+th,td{
+ padding:13px 11px;text-align:left;
+ border-bottom:1px solid var(--line);
+ white-space:nowrap;
+}
+th{background:#edf3f8;color:var(--navy);font-size:12px}
+td:last-child,th:last-child{text-align:right}
+.table-wrap{overflow-x:auto}
+.note{
+ background:var(--sky);border-left:4px solid var(--blue);
+ border-radius:5px;padding:17px 19px;
+ margin-top:22px;font-size:13px;color:#40566e;
+}
+.formula{
+ background:#f1f5f9;border:1px solid var(--line);
+ padding:17px;border-radius:8px;
+ font-family:Georgia,serif;color:var(--navy);
+ font-size:19px;text-align:center;margin:15px 0;
+ overflow-wrap:anywhere;
+}
+.bar-row{margin:22px 0}
+.bar-info{
+ display:flex;justify-content:space-between;
+ gap:10px;font-size:13px;
+}
+.bar-track{
+ height:13px;background:#e8edf3;
+ border-radius:20px;overflow:hidden;margin-top:8px;
+}
+.bar-fill{height:100%;border-radius:20px;background:#3478b9}
+.bar-fill.second{background:#5796c8}
+.bar-fill.third{background:#8bb5d8}
+.bar-caption{font-size:11px;color:var(--muted);margin-top:4px}
+.result{
+ border:1px solid #dce8f1;
+ background:#f8fbfd;
+ padding:23px;border-radius:10px;margin-top:20px;
+}
+.result-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.result-value{
+ font-size:clamp(25px,4vw,34px);
+ color:var(--navy);font-weight:bold;margin:9px 0;
+}
+.result p{font-size:13px;color:var(--muted)}
+.tag{
+ display:inline-block;padding:5px 10px;
+ background:#eaf3fb;color:#275b8b;
+ border-radius:20px;font-size:11px;font-weight:bold;
+}
+.method-list{padding-left:22px;margin-top:17px}
+.method-list li{padding:5px 0;font-size:14px}
+.question{
+ background:white;border:1px solid var(--line);
+ padding:20px;border-radius:9px;margin-top:15px;
+}
+.question strong{color:var(--navy)}
 footer{
-  background:var(--navy);
-  color:white;
-  padding:35px 24px;
-  text-align:center;
+ background:#102640;color:white;
+ padding:40px 24px;text-align:center;
 }
-footer p{color:#c5d4e4;font-size:13px;margin-top:5px}
-
-@media(max-width:750px){
-  nav{flex-wrap:wrap}
-  nav a{margin-left:0;margin-right:12px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .two-col{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
-  h2{font-size:27px}
+footer p{color:#c5d4e4;font-size:12px;margin:6px 0}
+footer a{color:#c5e1fa}
+@media(max-width:780px){
+ nav{align-items:flex-start;flex-direction:column}
+ .navlinks{gap:12px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid2{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .container{padding:52px 20px}
+ .hero{padding:70px 20px}
+}
+@media(max-width:420px){
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{padding:14px}
+ .stat strong{font-size:20px}
 }
 </style>
 </head>
@@ -206,250 +218,385 @@ footer p{color:#c5d4e4;font-size:13px;margin-top:5px}
 
 <header>
 <nav>
-  <div class="logo">My Blog</div>
-  <div>
-    <a href="#about">About</a>
-    <a href="#data">Our Data</a>
-    <a href="#analysis">Analysis</a>
-    <a href="#inference">Inference</a>
-    <a href="#conclusion">Conclusion</a>
-  </div>
+ <div class="logo">My Blog</div>
+ <div class="navlinks">
+  <a href="#about">About</a>
+  <a href="#data">Dataset</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#inference">Inference</a>
+  <a href="#findings">Findings</a>
+ </div>
 </nav>
 </header>
 
 <section class="hero">
 <div class="hero-inner">
-  <div class="eyebrow">Statistical Inference · Final Project</div>
-  <h1>Understanding Fuel Expenses Through Data.</h1>
-  <p>A practical exploration of how digital fuel tracking and statistical analysis can turn everyday transactions into meaningful financial insights.</p>
-  <div class="hero-buttons">
-    <a href="#analysis" class="btn primary">Explore the Analysis</a>
-    <a href="https://fuellog-pk.vercel.app/" target="_blank" class="btn secondary">Visit Fuel Tracker ↗</a>
-  </div>
+ <div class="eyebrow">Statistical Inference · Final Project</div>
+ <h1>Fuel Tracker: Turning Everyday Expenses into Data-Driven Insights.</h1>
+ <p>An exploration of personal fuel expenditure through digital record-keeping, descriptive statistics and statistical inference. Examining how everyday financial data can support more informed decisions.</p>
+ <div class="hero-meta">
+  <span>✦ By Taha Aziz</span>
+  <span>✦ December 2026</span>
+  <span>✦ Applied Data Analysis</span>
+ </div>
+ <div class="hero-buttons">
+  <a href="#analysis" class="btn btn-light">Explore the Research</a>
+  <a href="https://fuellog-pk.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline">Visit Fuel Tracker ↗</a>
+ </div>
 </div>
 </section>
 
 <section class="container" id="about">
-  <div class="section-label">01 / The Project</div>
-  <h2>From a daily problem to a data-driven solution.</h2>
-  <p class="intro">Fuel is a recurring expense for vehicle owners, yet many people do not maintain a systematic record of how much they spend, how frequently they refuel, or how their spending varies. Fuel Tracker was developed to make recording and monitoring fuel expenses simpler and more organised.</p>
-  <p class="intro" style="margin-top:15px">The project combines a practical digital tool with statistical thinking. By collecting transaction-level information, we can summarise expenditure, compare vehicles and investigate patterns in fuel purchases.</p>
+ <div class="section-label">01 / Project Introduction</div>
+ <h2>From a practical problem to a statistical investigation.</h2>
+ <p class="intro">Fuel expenditure is a recurring financial responsibility for vehicle owners. However, without systematic records, it can be difficult to understand spending patterns, compare purchases or evaluate changes in expenditure over time.</p>
+ <p class="intro" style="margin-top:15px">Fuel Tracker was developed as a digital solution to organise fuel purchase records. The application allows transactions to be recorded by vehicle, quantity, expenditure and payment method. This creates a structured dataset that can subsequently be analysed using statistical techniques.</p>
+ <p class="intro" style="margin-top:15px">This project examines eight actual transactions recorded in the application and demonstrates how descriptive statistics and inferential methods can be applied to a practical financial problem.</p>
+ <div class="author">
+  <div class="avatar">TA</div>
+  <div>
+   <strong>Taha Aziz</strong>
+   <span>Author · Statistical Inference Final Project</span>
+  </div>
+ </div>
+ <div class="note"><strong>Project objective:</strong> To demonstrate how a simple digital application can transform routine fuel purchases into organised information and a foundation for statistical analysis.</div>
 </section>
 
 <section class="grey">
 <div class="container">
-  <div class="section-label">02 / Dataset Overview</div>
-  <h2>Eight real transactions. Three vehicles.</h2>
-  <p class="intro">The following figures are based on the eight transactions supplied from the Fuel Tracker account. They cover purchases recorded between 3 and 9 December 2026.</p>
-
-  <div class="stats">
-    <div class="stat">
-      <small>Total expenditure</small>
-      <strong>Rs 49,905</strong>
-      <em>Across eight purchases</em>
-    </div>
-    <div class="stat">
-      <small>Total fuel purchased</small>
-      <strong>159.38 L</strong>
-      <em>Across three vehicles</em>
-    </div>
-    <div class="stat">
-      <small>Average transaction</small>
-      <strong>Rs 6,238</strong>
-      <em>Mean purchase amount</em>
-    </div>
-    <div class="stat">
-      <small>Weighted fuel price</small>
-      <strong>Rs 313.12</strong>
-      <em>Per litre</em>
-    </div>
+ <div class="section-label">02 / Executive Overview</div>
+ <h2>The dataset at a glance.</h2>
+ <p class="intro">Our dataset consists of eight actual fuel transactions recorded between 3 and 10 December 2026 across three vehicles.</p>
+ <div class="stats">
+  <div class="stat">
+   <small>Total expenditure</small>
+   <strong>Rs 49,905</strong>
+   <em>Eight transactions</em>
   </div>
+  <div class="stat">
+   <small>Total fuel purchased</small>
+   <strong>159.38 L</strong>
+   <em>Three vehicles</em>
+  </div>
+  <div class="stat">
+   <small>Mean transaction</small>
+   <strong>Rs 6,238.13</strong>
+   <em>Per purchase</em>
+  </div>
+  <div class="stat">
+   <small>Weighted fuel price</small>
+   <strong>Rs 313.12</strong>
+   <em>Per litre</em>
+  </div>
+ </div>
 </div>
 </section>
 
 <section class="container" id="data">
-  <div class="section-label">03 / Actual Records</div>
-  <h2>Our transaction dataset</h2>
-  <p class="intro">Each entry represents one recorded fuel purchase. Payment methods are retained as recorded in the application.</p>
-
-  <div style="overflow-x:auto">
-  <table>
+ <div class="section-label">03 / Data Collection</div>
+ <h2>Understanding the observations.</h2>
+ <p class="intro">The observations were extracted from the transaction history of the Fuel Tracker application. Each row represents a separate fuel purchase. The recorded variables include purchase date, vehicle, litres purchased, amount spent and payment method.</p>
+ <div class="panel" style="margin-top:25px">
+  <h3>Actual transaction records</h3>
+  <div class="table-wrap">
+   <table>
     <thead>
-      <tr><th>Date</th><th>Vehicle</th><th>Litres</th><th>Amount (PKR)</th><th>Payment</th></tr>
+     <tr><th>Date</th><th>Vehicle</th><th>Litres</th><th>Amount (PKR)</th><th>Payment method</th></tr>
     </thead>
     <tbody>
-      <tr><td>9 Dec</td><td>Yaris</td><td>30.00</td><td>9,450</td><td>Company card</td></tr>
-      <tr><td>9 Dec</td><td>Stonic</td><td>22.22</td><td>7,000</td><td>Cash</td></tr>
-      <tr><td>7 Dec</td><td>H6</td><td>20.00</td><td>6,260</td><td>Company card</td></tr>
-      <tr><td>5 Dec</td><td>Stonic</td><td>9.58</td><td>2,981</td><td>Cash</td></tr>
-      <tr><td>5 Dec</td><td>Yaris</td><td>35.00</td><td>10,885</td><td>Cash</td></tr>
-      <tr><td>3 Dec</td><td>H6</td><td>20.00</td><td>6,260</td><td>Company card</td></tr>
-      <tr><td>3 Dec</td><td>Stonic</td><td>9.58</td><td>3,000</td><td>Credit card</td></tr>
-      <tr><td>3 Dec</td><td>H6</td><td>13.00</td><td>4,069</td><td>Company card</td></tr>
+     <tr><td>10 Dec</td><td>Yaris</td><td>30.00</td><td>9,450</td><td>Company card</td></tr>
+     <tr><td>10 Dec</td><td>Stonic</td><td>22.22</td><td>7,000</td><td>Cash</td></tr>
+     <tr><td>7 Dec</td><td>H6</td><td>20.00</td><td>6,260</td><td>Company card</td></tr>
+     <tr><td>5 Dec</td><td>Stonic</td><td>9.58</td><td>2,981</td><td>Cash</td></tr>
+     <tr><td>5 Dec</td><td>Yaris</td><td>35.00</td><td>10,885</td><td>Cash</td></tr>
+     <tr><td>3 Dec</td><td>H6</td><td>20.00</td><td>6,260</td><td>Company card</td></tr>
+     <tr><td>3 Dec</td><td>Stonic</td><td>9.58</td><td>3,000</td><td>Credit card</td></tr>
+     <tr><td>3 Dec</td><td>H6</td><td>13.00</td><td>4,069</td><td>Company card</td></tr>
     </tbody>
-  </table>
+   </table>
   </div>
+  <div class="note">All transaction figures are based on records supplied from the actual application account. The data are presented for this academic case study with the author's permission.</div>
+ </div>
 
-  <div class="note">
-    <strong>Data note:</strong> This is a small, user-provided dataset of eight transactions. It is an exploratory snapshot, not a representative sample of all fuel purchases or all vehicle owners.
+ <div class="grid2">
+  <div class="panel">
+   <h3>Research questions</h3>
+   <ol class="method-list">
+    <li>What is the average fuel purchase expenditure?</li>
+    <li>How does total expenditure differ across vehicles?</li>
+    <li>What does a confidence interval tell us about the mean transaction amount?</li>
+    <li>Can a hypothesis test investigate a benchmark spending amount?</li>
+    <li>What additional data would improve future analysis?</li>
+   </ol>
   </div>
+  <div class="panel">
+   <h3>Methodology</h3>
+   <p>The project uses a quantitative, transaction-based approach. The eight observations are organised into a dataset and analysed using arithmetic summaries and an illustrative one-sample t procedure.</p>
+   <p>Calculations are based on the observed transactions. Inferential conclusions are qualified by the small sample size and non-random data collection.</p>
+  </div>
+ </div>
 </section>
 
-<section class="grey">
+<section class="grey" id="analysis">
 <div class="container">
-  <div class="section-label">04 / Comparative Analysis</div>
-  <h2>How does expenditure vary by vehicle?</h2>
-  <p class="intro">The comparison below groups recorded spending by vehicle. It describes total expenditure, not fuel efficiency.</p>
+ <div class="section-label">04 / Descriptive Statistics</div>
+ <h2>What does the observed data reveal?</h2>
+ <p class="intro">Descriptive statistics summarise the dataset and help identify its central tendency and variability. They describe the transactions observed rather than automatically representing all future fuel purchases.</p>
 
-  <div class="two-col" style="margin-top:30px">
-    <div class="panel">
-      <h3>Expenditure by vehicle</h3>
-
-      <div class="bar-row">
-        <div class="bar-info"><strong>Yaris</strong><span>Rs 20,335</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-      </div>
-
-      <div class="bar-row">
-        <div class="bar-info"><strong>H6</strong><span>Rs 16,589</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:81.6%"></div></div>
-      </div>
-
-      <div class="bar-row">
-        <div class="bar-info"><strong>Stonic</strong><span>Rs 12,981</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:63.8%"></div></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>Vehicle summary</h3>
-      <table>
-        <tr><th>Vehicle</th><th>Litres</th><th>Amount</th></tr>
-        <tr><td>Yaris</td><td>65.00</td><td>20,335</td></tr>
-        <tr><td>Stonic</td><td>41.38</td><td>12,981</td></tr>
-        <tr><td>H6</td><td>53.00</td><td>16,589</td></tr>
-      </table>
-    </div>
+ <div class="cards">
+  <div class="card">
+   <div class="big">Rs 6,238.13</div>
+   <h3>Mean</h3>
+   <p>The average amount spent per recorded transaction.</p>
   </div>
-
-  <div class="note">The Yaris accounts for the highest recorded expenditure in this dataset. However, this does not mean it is the least fuel-efficient vehicle. Distance travelled, driving conditions and fuel remaining in the tank would also matter.</div>
-</div>
-</section>
-
-<section class="container" id="analysis">
-  <div class="section-label">05 / Descriptive Statistics</div>
-  <h2>What does the data tell us?</h2>
-  <p class="intro">Descriptive statistics help summarise the observed transactions before making any broader statistical claims.</p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="number">Rs 6,238</div>
-      <h3>Mean transaction</h3>
-      <p>Total expenditure divided by the eight recorded purchases.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">Rs 6,260</div>
-      <h3>Median transaction</h3>
-      <p>The middle value after arranging the eight purchase amounts in ascending order.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">Rs 2,885.69</div>
-      <h3>Sample standard deviation</h3>
-      <p>Measures the spread of transaction amounts around their mean.</p>
-    </div>
+  <div class="card">
+   <div class="big">Rs 6,260</div>
+   <h3>Median</h3>
+   <p>The middle value after arranging all eight transaction amounts in ascending order.</p>
   </div>
-
-  <div class="panel" style="margin-top:22px">
-    <h3>Weighted average fuel price</h3>
-    <p>Rather than taking a simple average of the individual prices per litre, we divide total spending by total litres purchased.</p>
-    <div class="formula">Rs 49,905 ÷ 159.38 litres = Rs 313.12/L</div>
-    <p>This is the overall average price paid per litre, weighted by the quantity purchased in each transaction.</p>
+  <div class="card">
+   <div class="big">Rs 2,885.69</div>
+   <h3>Standard deviation</h3>
+   <p>The sample standard deviation measures variation in transaction amounts.</p>
   </div>
-</section>
+ </div>
 
-<section class="grey" id="inference">
-<div class="container">
-  <div class="section-label">06 / Statistical Inference</div>
-  <h2>Moving beyond description.</h2>
-  <p class="intro">Statistical inference uses sample data to investigate questions about a wider population. Our eight transactions provide a starting point for demonstrating these methods.</p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Confidence intervals</h3>
-      <p>A confidence interval can estimate a population mean, subject to sampling assumptions. With only eight transactions, the interval would be wide and should be interpreted cautiously.</p>
-    </div>
-
-    <div class="card">
-      <h3>Hypothesis testing</h3>
-      <p>With a larger dataset, we could test whether average expenditure differs between two periods or whether a change in spending is statistically meaningful.</p>
-    </div>
-
-    <div class="card">
-      <h3>Regression analysis</h3>
-      <p>By recording kilometres travelled, we could examine the relationship between distance and fuel expenditure and estimate future costs.</p>
-    </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Calculation of the mean</h3>
+   <div class="formula">x̄ = Σx / n</div>
+   <div class="formula">49,905 / 8 = Rs 6,238.13</div>
+   <p>The average recorded purchase was approximately Rs 6,238. This is the arithmetic mean of the eight transaction amounts.</p>
   </div>
-
-  <div class="panel" style="margin-top:25px">
-    <h3>An example research hypothesis</h3>
-    <p><strong>Research question:</strong> Does average fuel expenditure differ between two consecutive months?</p>
-    <div class="formula">H₀: μ₁ = μ₂</div>
-    <div class="formula">H₁: μ₁ ≠ μ₂</div>
-    <p>Here, H₀ represents no difference in the population means, while H₁ represents a difference. We would need sufficiently large, comparable monthly datasets before conducting and interpreting a suitable statistical test.</p>
+  <div class="panel">
+   <h3>Transaction variability</h3>
+   <p>Individual purchase amounts ranged from Rs 2,981 to Rs 10,885.</p>
+   <div class="formula">Range = 10,885 − 2,981</div>
+   <div class="formula">Range = Rs 7,904</div>
+   <p>The variation reflects differences in quantities purchased and individual transaction sizes.</p>
   </div>
+ </div>
 
-  <div class="note">
-    <strong>Academic limitation:</strong> Eight transactions from a short period are not enough to establish reliable population-wide conclusions. Statistical tests require suitable sampling, independence and other assumptions. We will not invent p-values or claim significance without conducting a valid test.
-  </div>
+ <div class="panel" style="margin-top:22px">
+  <h3>Weighted average fuel price</h3>
+  <p>A weighted average accounts for the different quantities purchased in each transaction.</p>
+  <div class="formula">Total expenditure / Total litres</div>
+  <div class="formula">49,905 / 159.38 = Rs 313.12 per litre</div>
+  <p>This is more appropriate than simply averaging the eight individual prices per litre because each purchase involved a different quantity.</p>
+ </div>
 </div>
 </section>
 
 <section class="container">
-  <div class="section-label">07 / Future Development</div>
-  <h2>Where can Fuel Tracker go next?</h2>
+ <div class="section-label">05 / Comparative Analysis</div>
+ <h2>Comparing expenditure across vehicles.</h2>
+ <p class="intro">The records cover three vehicles: Toyota Yaris, Kia Stonic and Haval H6. The comparison below examines their recorded expenditure and fuel quantities.</p>
 
-  <div class="cards">
-    <div class="card">
-      <h3>Distance tracking</h3>
-      <p>Record odometer readings to calculate actual fuel economy in kilometres per litre.</p>
-    </div>
-
-    <div class="card">
-      <h3>Monthly reporting</h3>
-      <p>Compare monthly fuel expenses and identify changes in spending patterns.</p>
-    </div>
-
-    <div class="card">
-      <h3>Predictive analytics</h3>
-      <p>Use accumulated records to estimate future expenditure and improve budgeting.</p>
-    </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Expenditure by vehicle</h3>
+   <div class="bar-row">
+    <div class="bar-info"><strong>Yaris</strong><span>Rs 20,335 · 40.75%</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+   </div>
+   <div class="bar-row">
+    <div class="bar-info"><strong>H6</strong><span>Rs 16,589 · 33.24%</span></div>
+    <div class="bar-track"><div class="bar-fill second" style="width:81.57%"></div></div>
+   </div>
+   <div class="bar-row">
+    <div class="bar-info"><strong>Stonic</strong><span>Rs 12,981 · 26.01%</span></div>
+    <div class="bar-track"><div class="bar-fill third" style="width:63.82%"></div></div>
+   </div>
+   <p class="bar-caption">Percentage of total recorded expenditure.</p>
   </div>
+  <div class="panel">
+   <h3>Vehicle-level observations</h3>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Vehicle</th><th>Purchases</th><th>Litres</th><th>PKR</th></tr></thead>
+     <tbody>
+      <tr><td>Yaris</td><td>2</td><td>65.00</td><td>20,335</td></tr>
+      <tr><td>Stonic</td><td>3</td><td>41.38</td><td>12,981</td></tr>
+      <tr><td>H6</td><td>3</td><td>53.00</td><td>16,589</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>8</strong></td><td><strong>159.38</strong></td><td><strong>49,905</strong></td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+ <div class="note"><strong>Interpretation:</strong> The Yaris accounts for the largest share of recorded expenditure. This is not evidence that it is the least fuel-efficient vehicle. A valid fuel-efficiency comparison requires distance travelled, driving conditions and relevant fuel-level information.</div>
 </section>
 
-<section class="grey" id="conclusion">
+<section class="grey" id="inference">
 <div class="container">
-  <div class="section-label">08 / Conclusion</div>
-  <h2>Making everyday data useful.</h2>
+ <div class="section-label">06 / Inferential Statistics</div>
+ <h2>Moving from observed data to statistical inference.</h2>
+ <p class="intro">Inferential statistics use sample observations to investigate characteristics of a wider population. This section demonstrates a confidence interval and a hypothesis test using the eight recorded transaction amounts.</p>
 
-  <p class="intro">Fuel Tracker demonstrates how a simple digital application can help organise personal financial information. Even a small dataset can reveal spending totals, purchasing patterns and differences across vehicles. By expanding the data collected and applying appropriate statistical methods, the project can evolve from a basic expense tracker into a practical analytical tool.</p>
+ <div class="panel" style="margin-top:25px">
+  <span class="tag">Worked example 1</span>
+  <h3 style="margin-top:15px">Estimating the population mean: 95% confidence interval</h3>
+  <p>We want to estimate the mean transaction expenditure using the observed sample. Since the population standard deviation is unknown and the sample is small, a one-sample t confidence interval is used for illustration.</p>
 
-  <p class="intro" style="margin-top:18px">The larger objective is not simply to record fuel purchases, but to use data to support better decisions.</p>
+  <div class="formula">CI = x̄ ± t × (s / √n)</div>
 
-  <div class="hero-buttons">
-    <a href="https://fuellog-pk.vercel.app/" target="_blank" class="btn" style="background:#142b49;color:white">Explore the Live Application ↗</a>
+  <p><strong>Step 1: Identify the sample values.</strong></p>
+  <div class="formula">n = 8</div>
+  <div class="formula">x̄ = Rs 6,238.125</div>
+  <div class="formula">s = Rs 2,885.689</div>
+
+  <p><strong>Step 2: Calculate the standard error.</strong></p>
+  <div class="formula">SE = 2,885.689 / √8</div>
+  <div class="formula">SE = Rs 1,020.245</div>
+
+  <p><strong>Step 3: Find the critical t-value.</strong></p>
+  <p>For a 95% two-sided confidence interval with 7 degrees of freedom:</p>
+  <div class="formula">t* = 2.3646</div>
+
+  <p><strong>Step 4: Calculate the margin of error.</strong></p>
+  <div class="formula">ME = 2.3646 × 1,020.245</div>
+  <div class="formula">ME ≈ Rs 2,412.50</div>
+
+  <p><strong>Step 5: Calculate the interval.</strong></p>
+  <div class="formula">6,238.125 ± 2,412.497</div>
+
+  <div class="result">
+   <div class="result-label">Illustrative 95% confidence interval</div>
+   <div class="result-value">Rs 3,825.63 – Rs 8,650.62</div>
+   <p>Under the usual independent, representative sampling and distributional assumptions, this is the interval produced by the one-sample t procedure.</p>
   </div>
+  <div class="note"><strong>Interpretation and limitation:</strong> The interval is wide because the sample is small and transaction amounts vary considerably. The eight records were supplied as a short convenience dataset, not a random sample. Therefore, the assumptions needed to generalise this interval to a wider population are not established. It is a worked statistical demonstration, not a reliable population estimate.</div>
+ </div>
+
+ <div class="panel" style="margin-top:25px">
+  <span class="tag">Worked example 2</span>
+  <h3 style="margin-top:15px">One-sample hypothesis test</h3>
+  <p><strong>Research question:</strong> Is the population mean fuel transaction amount different from Rs 6,000?</p>
+  <p>For demonstration purposes, Rs 6,000 is selected as a hypothetical reference value. It is not presented as an official benchmark or an established expected spending amount.</p>
+
+  <div class="formula">H₀: μ = Rs 6,000</div>
+  <div class="formula">H₁: μ ≠ Rs 6,000</div>
+
+  <p><strong>Step 1: Set the significance level.</strong></p>
+  <div class="formula">α = 0.05</div>
+
+  <p><strong>Step 2: Calculate the t-statistic.</strong></p>
+  <div class="formula">t = (x̄ − μ₀) / (s / √n)</div>
+  <div class="formula">t = (6,238.125 − 6,000) / 1,020.245</div>
+  <div class="formula">t ≈ 0.2334</div>
+
+  <p><strong>Step 3: Determine the p-value.</strong></p>
+  <div class="formula">df = 8 − 1 = 7</div>
+  <div class="formula">Two-sided p-value ≈ 0.8221</div>
+
+  <div class="result">
+   <div class="result-label">Test outcome at the 5% significance level</div>
+   <div class="result-value">p = 0.8221</div>
+   <span class="tag">Fail to reject H₀</span>
+   <p style="margin-top:12px">Since the p-value exceeds 0.05, the sample does not provide sufficient evidence to conclude that the population mean differs from Rs 6,000.</p>
+  </div>
+  <div class="note"><strong>Important:</strong> Failing to reject the null hypothesis does not prove that the population mean equals Rs 6,000. The result is conditional on the t-test assumptions. Given the small, non-random dataset, this is an illustrative exercise rather than a definitive population-level test.</div>
+ </div>
+</div>
+</section>
+
+<section class="container" id="findings">
+ <div class="section-label">07 / Findings and Discussion</div>
+ <h2>What have we learned?</h2>
+ <div class="cards">
+  <div class="card">
+   <div class="big">49,905</div>
+   <h3>Recorded spending</h3>
+   <p>The eight purchases represent Rs 49,905 in recorded fuel expenditure.</p>
+  </div>
+  <div class="card">
+   <div class="big">313.12</div>
+   <h3>Weighted price</h3>
+   <p>The overall weighted purchase price was approximately Rs 313.12 per litre.</p>
+  </div>
+  <div class="card">
+   <div class="big">3 Vehicles</div>
+   <h3>Comparative insights</h3>
+   <p>Transaction records allow spending comparisons across multiple vehicles.</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:35px">Key research limitations</h3>
+ <ul class="method-list">
+  <li><strong>Small sample:</strong> Only eight transactions are available.</li>
+  <li><strong>Short observation period:</strong> The data cover only 3–10 December 2026.</li>
+  <li><strong>Non-random collection:</strong> These are recorded personal transactions, not a random sample of all fuel purchases.</li>
+  <li><strong>Missing distance information:</strong> Odometer readings are unavailable, preventing a valid fuel-efficiency comparison.</li>
+  <li><strong>Potential dependence:</strong> Multiple purchases for the same vehicle and short time period may not be statistically independent.</li>
+ </ul>
+</section>
+
+<section class="grey">
+<div class="container">
+ <div class="section-label">08 / Future Scope</div>
+ <h2>From an expense tracker to an analytical platform.</h2>
+ <p class="intro">The existing application provides a foundation for more advanced reporting and statistical analysis. Additional variables and longer observation periods would increase its analytical value.</p>
+ <div class="cards">
+  <div class="card">
+   <h3>Odometer integration</h3>
+   <p>Recording kilometres travelled would allow calculation of kilometres per litre and a more meaningful comparison of vehicle efficiency.</p>
+  </div>
+  <div class="card">
+   <h3>Monthly reporting</h3>
+   <p>Longer transaction histories could reveal monthly spending trends and support more meaningful comparisons between periods.</p>
+  </div>
+  <div class="card">
+   <h3>Regression and forecasting</h3>
+   <p>With sufficient observations, distance, fuel quantity and expenditure could be analysed to estimate future fuel costs.</p>
+  </div>
+ </div>
+ <div class="question">
+  <strong>Proposed future regression model</strong>
+  <div class="formula">Y = β₀ + β₁X + ε</div>
+  <p style="font-size:13px;color:var(--muted)">Where Y represents fuel expenditure, X represents distance travelled, β₀ is the intercept, β₁ is the estimated relationship and ε represents unexplained variation. Actual regression would require additional data.</p>
+ </div>
+</div>
+</section>
+
+<section class="container" id="conclusion">
+ <div class="section-label">09 / Conclusion</div>
+ <h2>Making everyday data useful.</h2>
+ <p class="intro">Fuel Tracker demonstrates how a practical digital application can create an organised record of recurring personal expenditure. By capturing transaction details, it provides a foundation for understanding spending patterns and comparing fuel purchases across vehicles.</p>
+ <p class="intro" style="margin-top:16px">The statistical exercises demonstrate the use of descriptive measures, confidence intervals and hypothesis testing in a real-world context. At the same time, the limitations of the dataset highlight why sample size, sampling methods and data quality matter when drawing conclusions.</p>
+ <p class="intro" style="margin-top:16px">Ultimately, the value of Fuel Tracker extends beyond recording transactions. Its longer-term potential lies in turning consistent data collection into better financial understanding and informed decision-making.</p>
+
+ <div class="hero-buttons">
+  <a href="https://fuellog-pk.vercel.app/" target="_blank" rel="noopener" class="btn" style="background:#142b49;color:white">Explore the Fuel Tracker Application ↗</a>
+ </div>
+</section>
+
+<section class="grey">
+<div class="container">
+ <div class="section-label">10 / Project Information</div>
+ <h2>About this blog.</h2>
+ <p class="intro">This blog was prepared as part of a Statistical Inference final project. It documents an existing fuel expense tracking application and applies statistical methods to a small dataset of actual recorded transactions.</p>
+ <div class="panel" style="margin-top:22px">
+  <p><strong>Author:</strong> Taha Aziz</p>
+  <p><strong>Project:</strong> Fuel Tracker – Statistical Inference</p>
+  <p><strong>Data period:</strong> 3–10 December 2026</p>
+  <p><strong>Observations:</strong> 8 transactions</p>
+  <p><strong>Application:</strong> <a href="https://fuellog-pk.vercel.app/" target="_blank" rel="noopener">Fuel Tracker</a></p>
+  <p><strong>Statistical tools:</strong> Descriptive statistics, t confidence interval and one-sample t-test.</p>
+  <p style="margin-top:15px;color:var(--muted);font-size:12px">All calculations are based on the transaction values presented in this blog. Inferential exercises are subject to the stated data limitations.</p>
+ </div>
 </div>
 </section>
 
 <footer>
-  <strong>My Blog</strong>
-  <p>A practical application of technology, data analysis and statistical reasoning.</p>
-  <p>© 2026</p>
+ <strong style="font-size:20px">My Blog</strong>
+ <p>Fuel Tracker · Statistical Inference Final Project</p>
+ <p>Written by Taha Aziz · December 2026</p>
+ <p><a href="https://fuellog-pk.vercel.app/" target="_blank" rel="noopener">Visit Fuel Tracker</a></p>
+ <p style="margin-top:15px">© 2026 My Blog. All rights reserved.</p>
 </footer>
 
 </body>
 </html>
+
 
 
